@@ -1,5 +1,9 @@
 # NEXUS ROOM
 
+**[Jugar a NEXUS ROOM en Amazon S3](https://nexus-room-qg7iqayvm0.s3.us-east-1.amazonaws.com/index.html)**
+
+Usa siempre el mismo enlace y navegador para retomar la partida. El frontend se sirve desde S3 y la disponibilidad de la API depende del laboratorio de AWS Academy.
+
 Tres escape rooms por equipos. Elige un recorrido desde la portada.
 
 | Aventura              | Recorrido                                                                                                                                                              |
@@ -8,7 +12,7 @@ Tres escape rooms por equipos. Elige un recorrido desde la portada.
 | **El último junior**  | Cuatro salas de oficina para conservar tu puesto frente a la IA y salir con el contrato firmado.                                                                       |
 | **El caso Meridiano** | Cuatro pasos para investigar el asesinato de la directora de un teatro: reconstruir la cronología, rastrear una llave, contrastar coartadas e identificar al culpable. |
 
-## Jugar con la API de AWS
+## Ejecución local con la API de AWS
 
 Desde la raíz del repositorio inicia un servidor que publique únicamente el frontend.
 
@@ -49,3 +53,9 @@ En cada recorrido se interrumpió la conexión durante el envío de una respuest
 Las pruebas HTTPS adicionales verificaron la petición simultánea de pistas, el rechazo de saltos de sala y el bloqueo de partidas terminadas. Se contrastaron los resultados con DynamoDB y se retiraron los datos de prueba. El límite de diez puestos se comprobó localmente con DynamoDB simulado.
 
 Lambda distingue los guiones de códigos e intervalos de los signos de resta. El navegador valida las referencias de sesión guardadas y calcula el tiempo visible a partir de la hora del servidor. Lambda fija el resultado oficial.
+
+## Fase 6 · Publicación en S3
+
+El bucket `nexus-room-qg7iqayvm0` en `us-east-1` sirve [el sitio estático](http://nexus-room-qg7iqayvm0.s3-website-us-east-1.amazonaws.com/) con `index.html` como documento inicial. El enlace principal utiliza la dirección HTTPS del objeto de entrada. La política concede lectura pública únicamente a los 37 archivos HTML, CSS, JavaScript y JPEG publicados. Al añadir archivos hay que actualizar la lista de objetos permitidos.
+
+En Edge se completaron las once pruebas desde cada una de las dos direcciones públicas de S3. Se verificaron las imágenes, el rechazo de respuestas incorrectas, la recuperación tras recargar, las pistas, el tiempo final y la clasificación de las tres aventuras.

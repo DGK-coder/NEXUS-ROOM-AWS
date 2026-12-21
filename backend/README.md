@@ -62,6 +62,6 @@ La HTTP API `NexusRoomAPI` de `us-east-1` usa la etapa `$default` con despliegue
 
 El [ranking de La instalación](https://qg7iqayvm0.execute-api.us-east-1.amazonaws.com/ranking?adventureId=nexus) permite comprobar la conexión desde el navegador. También se puede consultar con `adventureId=junior` o `adventureId=meridiano`.
 
-Las rutas son públicas. CORS permite los orígenes `http://localhost:8000` y `http://127.0.0.1:8000`, los métodos GET, POST y OPTIONS y la cabecera Content-Type. Al publicar la web se deberá añadir su origen. La etapa limita el tráfico a 25 solicitudes por segundo con una ráfaga de 50.
+Las rutas son públicas. CORS permite los orígenes `http://localhost:8000` y `http://127.0.0.1:8000`, los métodos GET, POST y OPTIONS y la cabecera Content-Type. En la fase 6 se añadieron los orígenes del sitio estático de S3 y del acceso HTTPS al mismo bucket. La etapa limita el tráfico a 25 solicitudes por segundo con una ráfaga de 50.
 
 Las pruebas HTTPS cubrieron los tres recorridos, las cinco rutas y las solicitudes OPTIONS de los POST. Se verificaron los estados 400, 404 y 409, el cobro único de pistas simultáneas, los tiempos finales en DynamoDB y el ranking por aventura. Se eliminaron los tres equipos temporales y se verificó la limpieza del índice.
