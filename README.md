@@ -35,3 +35,17 @@ El navegador guarda una referencia por aventura. Usa el mismo navegador y la mis
 ## Verificación de la fase 4
 
 Se completaron las once pruebas en Edge desde el frontend servido por HTTP. Se comprobaron respuestas incorrectas, pistas repetidas, recuperación tras recarga, tiempos de victoria y resultados del ranking contra los registros de DynamoDB. Los equipos temporales se retiraron al terminar.
+
+## Fase 5 · Pruebas funcionales
+
+| Aventura | Ancho en Edge | Resultado tras las correcciones |
+| --- | ---: | --- |
+| La instalación | 1440 px | 3 de 3 salas completadas |
+| El último junior | 320 px | 4 de 4 salas completadas |
+| El caso Meridiano | 768 px | 4 de 4 salas completadas |
+
+En cada recorrido se interrumpió la conexión durante el envío de una respuesta y durante la recuperación de la partida. Se comprobó que el equipo podía reintentar, volver desde la portada, recuperar una pista y terminar con una única penalización de 60 segundos.
+
+Las pruebas HTTPS adicionales verificaron la petición simultánea de pistas, el rechazo de saltos de sala y el bloqueo de partidas terminadas. Se contrastaron los resultados con DynamoDB y se retiraron los datos de prueba. El límite de diez puestos se comprobó localmente con DynamoDB simulado.
+
+Lambda distingue los guiones de códigos e intervalos de los signos de resta. El navegador valida las referencias de sesión guardadas y calcula el tiempo visible a partir de la hora del servidor. Lambda fija el resultado oficial.
