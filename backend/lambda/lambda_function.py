@@ -91,6 +91,7 @@ def load_team(team_id):
 
 def public_state(team):
     state = {key: value for key, value in team.items() if key != "revision"}
+    state["serverTime"] = int(time.time())
     if not team["completed"]:
         state["currentPuzzleId"] = f'{len(team["solvedPuzzles"]) + 1:02d}'
     return state

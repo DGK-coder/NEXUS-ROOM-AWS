@@ -30,7 +30,11 @@ HINTS = {
 def normalize(text):
     folded = unicodedata.normalize("NFD", text.casefold())
     plain = "".join(char for char in folded if not unicodedata.combining(char))
-    return re.sub(r"\s+|(?<=\w)[–—-](?=\w)|(?<=\d):(?=\d)", "", plain.strip(" ."))
+    compact = re.sub(r"\s+", "", plain.strip(" ."))
+    # Un guion puede separar el prefijo de un código o dos horas completas.
+    compact = re.sub(r"(?<=[a-z])[–—-](?=\d)", "", compact)
+    compact = re.sub(r"(?<=\d\d:\d\d)[–—-](?=\d\d:\d\d)", "-", compact)
+    return re.sub(r"(?<=\d):(?=\d)", "", compact)
 
 
 def is_correct(adventure, index, answer):
@@ -40,7 +44,8 @@ def is_correct(adventure, index, answer):
         return any(value == normalize(expected) for expected in rules)
 
     # La acusación final requiere identificar a la persona y citar una evidencia.
-    words = {normalize(word) for word in re.findall(r"\w+(?::\d+)?", answer)}
+    answer = unicodedata.normalize("NFC", answer)
+    words = {normalize(word) for word in re.findall(r"\w+(?:\s*:\s*\d+)?", answer)}
     if any(normalize(word) in words for word in rules["excluded"]):
         return False
     return all(
