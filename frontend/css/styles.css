@@ -840,3 +840,78 @@ dd {
     padding: 9px;
   }
 }
+
+.adventure-menu .terminal-head {
+  padding: 18px 22px;
+}
+.adventure-menu h2 {
+  margin: 0;
+  color: var(--text);
+  font:
+    650 19px/1.2 "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.adventure-list {
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
+.adventure-list li + li {
+  margin-top: 8px;
+}
+.choice {
+  --accent: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px;
+  border: 1px solid #324454;
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  background: #101d2a;
+}
+.choice:hover,
+.choice:focus-visible {
+  background: #172a39;
+  border-color: var(--accent);
+}
+.theme-junior {
+  --accent: #bd9cff;
+}
+.theme-meridiano {
+  --accent: #e8bc78;
+}
+.choice small {
+  display: block;
+  color: var(--accent);
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.choice strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.choice-action {
+  color: var(--muted);
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.choice-action b {
+  margin-left: 4px;
+  color: var(--accent);
+}
+.ranking-tabs {
+  flex-wrap: wrap;
+  height: auto;
+  margin-bottom: 12px;
+  gap: 4px 18px;
+}
+.ranking-tabs a {
+  min-height: 40px;
+}
