@@ -69,6 +69,7 @@ function adventureMenu() {
             ? "Continuar · Sala " + (session.solved + 1)
             : a.rooms.length + " salas";
         return `<li><a href="#equipo/${a.id}" class="choice theme-${a.id}">
+        <img class="choice-photo" src="assets/images/${a.id}-480.jpg" alt="" width="480" height="270">
         <span><small>${a.genre}</small><strong>${a.name}</strong></span>
         <span class="choice-action">${action} <b aria-hidden="true">→</b></span></a></li>`;
       })
@@ -89,8 +90,14 @@ function home() {
   <section class="card"><p class="eyebrow violet">CLASIFICACIÓN DE EJEMPLO</p><h2>Récords de La instalación</h2>${rankingTable(Nexus.demoFor(adventures[0]).ranking().slice(0, 3))}<a class="text-link" href="#ranking">Ranking completo <span aria-hidden="true">→</span></a></section></div>`;
 }
 
-function pageHeading(label, title, description) {
-  return `<header class="page-head"><p class="eyebrow"><span class="short-line"></span>${label}</p><h1>${title}</h1><p class="lead">${description}</p></header>`;
+function pageHeading(label, title, description, adventure) {
+  const copy = `<p class="eyebrow"><span class="short-line"></span>${label}</p><h1>${title}</h1><p class="lead">${description}</p>`;
+  if (!adventure) return `<header class="page-head">${copy}</header>`;
+  const path = "assets/images/" + adventure.id;
+  return `<header class="page-head scene-head">
+    <img class="scene-photo" src="${path}-1440.jpg" srcset="${path}-480.jpg 480w, ${path}-1440.jpg 1440w"
+      sizes="(max-width: 680px) 100vw, (max-width: 1200px) 52vw, 640px" width="1440" height="810" alt="${adventure.sceneAlt}">
+    <div class="scene-copy">${copy}</div></header>`;
 }
 
 function ranking(adventure) {

@@ -10,6 +10,7 @@
         adventure.name.toUpperCase(),
         "Forma tu equipo",
         adventure.intro,
+        adventure,
       ) +
       `<div class="game-layout"><section class="card"><form id="team-form">
         <label for="team-name">Nombre del equipo</label>
@@ -52,6 +53,7 @@
           "ACCESO CONCEDIDO",
           "Prueba completada",
           "El equipo ha desbloqueado la siguiente sala.",
+          adventure,
         ) +
         `<div class="game-layout"><section class="card success"><p class="eyebrow">SALA ${adventure.rooms[s.solved].id} DISPONIBLE</p>
         <h2>${adventure.rooms[s.solved].name}</h2><button class="btn primary" id="next-room">Entrar en la sala <span aria-hidden="true">→</span></button></section>${progress(s, adventure)}</div>`
@@ -68,6 +70,7 @@
           String(adventure.rooms.length).padStart(2, "0"),
         r.name,
         r.scene,
+        adventure,
       ) +
       `<div class="game-layout"><section class="card puzzle" data-room="${s.solved}">
         <p class="eyebrow violet">${r.type.toUpperCase()}</p>
@@ -97,6 +100,7 @@
           adventure.rooms.length,
         adventure.win,
         escapeText(s.name) + " · " + adventure.ending,
+        adventure,
       ) +
       `<section class="card result"><p class="eyebrow">TIEMPO FINAL DE DEMOSTRACIÓN</p><strong class="result-time">${Nexus.time(t.total)}</strong>
         <dl class="breakdown"><div><dt>Tiempo empleado</dt><dd>${Nexus.time(t.elapsed)}</dd></div>

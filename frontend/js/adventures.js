@@ -4,6 +4,7 @@ Nexus.adventures = [
   {
     id: "nexus",
     name: "La instalación",
+    sceneAlt: "Una pasarela iluminada en cian conduce a una compuerta de acero junto a una cabina de control.",
     genre: "Misterio tecnológico",
     intro:
       "Tres salas separan a tu equipo de la salida. Descifrad las señales, activad el núcleo y escapad de la instalación.",
@@ -63,6 +64,7 @@ Nexus.adventures = [
       { name: "Los Becarios", total: 738, penalty: 120 },
     ],
     name: "El último junior",
+    sceneAlt: "Una silla vacía frente a un monitor violeta y un contrato bajo la lámpara del escritorio.",
     genre: "Oficina automatizada",
     intro:
       "La IA ya tiene tu puesto en su organigrama. Tu contrato sigue en la bandeja de firma: cruza las cuatro salas de la oficina y sal con él.",
@@ -131,6 +133,7 @@ Nexus.adventures = [
       { name: "La Tramoya", total: 708, penalty: 120 },
     ],
     name: "El caso Meridiano",
+    sceneAlt: "Desde los bastidores se ven el escenario vacío, los telones rojos y un manojo de llaves sobre la mesa de regiduría.",
     genre: "Investigación criminal",
     intro:
       "Al cerrar el teatro Meridiano encuentran asesinada a la directora. Reconstruye sus últimos minutos y descubre quién mintió antes de que caiga el telón.",
