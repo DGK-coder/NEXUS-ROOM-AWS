@@ -1,6 +1,6 @@
 # NEXUS ROOM
 
-**[Jugar a NEXUS ROOM en Amazon S3](https://nexus-room-dgd.s3.us-east-1.amazonaws.com/index.html)**
+**[Jugar a NEXUS ROOM en Amazon S3](http://nexus-room-dgd.s3-website-us-east-1.amazonaws.com/)**
 
 Usa siempre el mismo enlace y navegador para retomar la partida. El frontend se sirve desde S3 y la disponibilidad de la API depende del laboratorio de AWS Academy.
 
