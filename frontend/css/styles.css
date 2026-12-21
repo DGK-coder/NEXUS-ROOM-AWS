@@ -126,4 +126,46 @@ table+.text-link{margin-top:18px}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+.game-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);align-items:start;gap:22px}
+form label{display:block;font-weight:650;margin-bottom:10px}
+input,select{width:100%;border:1px solid #405265;border-radius:4px;padding:12px 14px;background:#09121d;color:var(--text);font:inherit}
+input::placeholder{color:#8f9dad}
+.helper{color:var(--muted);font-size:13px;line-height:1.55;margin:9px 0 20px}
+.progress h2,.page-head .lead{overflow-wrap:anywhere}
+.progress h3{font-size:14px;margin:20px 0 14px}
+.telemetry,.breakdown{margin:0}
+.telemetry>div,.breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted);font-size:13px}
+dd{margin:0;font:600 16px var(--mono)}
+.live-clock{font-size:26px;color:var(--cyan)}
+.penalty{color:#b69bff}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14px}
+.steps b{font:13px var(--mono);padding:7px;border:1px solid var(--line);border-radius:3px}
+.steps small{display:block;color:var(--muted);margin-top:2px}
+.step-done b,.success .eyebrow{color:var(--ok)}
+.step-on b{color:var(--cyan);background:#102e3a}
+.step-off{color:var(--muted)}
+.signals{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.signals span{font:600 clamp(14px,1.6vw,22px) var(--mono);padding:12px;border:1px solid #385366;border-radius:3px;background:#0a1723;color:#b9edff}
+.puzzle label{line-height:1.5}
+.demo-setting{display:flex;align-items:center;gap:14px;margin-top:18px}
+.demo-setting label{margin:0;color:var(--muted);font-size:13px}
+.demo-setting select{width:auto;max-width:100%;font-size:13px;padding:8px}
+.puzzle .actions{margin-top:15px}
+.hint{padding:15px 18px;border-left:2px solid var(--violet);background:#201c32;color:#e6dcff;line-height:1.55}
+.hint strong{display:block}
+#feedback{color:var(--error);font-size:14px}
+#feedback:empty{display:none}
+.success,.result{border-top:2px solid var(--ok);animation:unlock .45s ease-out}
+.result{max-width:760px}
+.result-time{display:block;color:var(--ok);font:700 clamp(58px,8vw,100px)/1.2 var(--mono);letter-spacing:-.08em}
+@keyframes unlock{from{transform:translateY(5px);opacity:.5}to{transform:none;opacity:1}}
+@media(max-width:680px){
+  .game-layout{grid-template-columns:1fr}
+  .demo-setting{align-items:flex-start;flex-direction:column;gap:5px}
+  .signals span{padding:9px}
+}
+
+
 
