@@ -3,16 +3,19 @@ Nexus.adventures = [
   {
     id: "nexus",
     name: "La instalación",
-    sceneAlt: "Una pasarela iluminada en cian conduce a una compuerta de acero junto a una cabina de control.",
+    sceneAlt:
+      "Una pasarela iluminada en cian conduce a una compuerta de acero junto a una cabina de control.",
     genre: "Misterio tecnológico",
     intro:
       "Tres salas separan a tu equipo de la salida. Descifrad las señales, activad el núcleo y escapad de la instalación.",
     win: "¡Habéis escapado!",
+    finalAlt: "Amanece entre las montañas al otro lado de la compuerta.",
     ending:
       "La compuerta del núcleo está abierta. Habéis encontrado la salida de la instalación.",
     rooms: [
       {
         id: "01",
+        alt: "Teclado junto a una puerta hidráulica cubierta de hielo.",
         name: "Control de acceso",
         type: "Secuencia lógica",
         scene:
@@ -22,6 +25,8 @@ Nexus.adventures = [
       },
       {
         id: "02",
+        alt: "Grabadoras de cinta y un osciloscopio encendido.",
+        accessAlt: "Una puerta abierta deja ver el archivo.",
         name: "Archivo de señales",
         type: "Observación",
         scene:
@@ -31,6 +36,8 @@ Nexus.adventures = [
       },
       {
         id: "03",
+        alt: "Una columna de luz azul en el centro del reactor.",
+        accessAlt: "Pasarela de acceso a la turbina.",
         name: "Núcleo central",
         type: "Deducción",
         scene:
@@ -43,16 +50,19 @@ Nexus.adventures = [
   {
     id: "junior",
     name: "El último junior",
-    sceneAlt: "Una silla vacía frente a un monitor violeta y un contrato bajo la lámpara del escritorio.",
+    sceneAlt:
+      "Una silla vacía frente a un monitor violeta y un contrato bajo la lámpara del escritorio.",
     genre: "Oficina automatizada",
     intro:
       "La IA ya tiene tu puesto en su organigrama. Tu contrato sigue en la bandeja de firma: cruza las cuatro salas de la oficina y sal con él.",
     win: "¡El contrato es tuyo!",
+    finalAlt: "El contrato sobre una carpeta frente a la salida de la oficina.",
     ending:
       "La puerta de la oficina se abre. Sales con tu contrato firmado y una incidencia a tu nombre: revisar los ascensos que propone la IA.",
     rooms: [
       {
         id: "01",
+        alt: "Mostrador de recepción con un pase de visitante.",
         name: "Recepción",
         type: "Turnos",
         scene:
@@ -62,6 +72,8 @@ Nexus.adventures = [
       },
       {
         id: "02",
+        alt: "Auriculares y dos monitores en la mesa de soporte.",
+        accessAlt: "Tornos abiertos hacia las mesas de trabajo.",
         name: "Mesa de soporte",
         type: "Prioridades",
         scene:
@@ -75,6 +87,8 @@ Nexus.adventures = [
       },
       {
         id: "03",
+        alt: "Una mesa larga bajo la luz del proyector.",
+        accessAlt: "Pasillo de cristal junto a la sala de reuniones.",
         name: "Sala de reuniones",
         type: "Agenda",
         scene:
@@ -87,6 +101,8 @@ Nexus.adventures = [
       },
       {
         id: "04",
+        alt: "Carpetas bajo la lámpara del despacho.",
+        accessAlt: "Puerta entreabierta del despacho.",
         name: "Despacho de personal",
         type: "Revisión de contrato",
         scene:
@@ -103,16 +119,19 @@ Nexus.adventures = [
   {
     id: "meridiano",
     name: "El caso Meridiano",
-    sceneAlt: "Desde los bastidores se ven el escenario vacío, los telones rojos y un manojo de llaves sobre la mesa de regiduría.",
+    sceneAlt:
+      "Desde los bastidores se ven el escenario vacío, los telones rojos y un manojo de llaves sobre la mesa de regiduría.",
     genre: "Investigación criminal",
     intro:
       "Al cerrar el teatro Meridiano encuentran asesinada a la directora. Reconstruye sus últimos minutos y descubre quién mintió antes de que caiga el telón.",
     win: "Caso resuelto",
+    finalAlt: "El auditorio vacío recibe la luz de la mañana.",
     ending:
       "Entregáis la reconstrucción del crimen. La inspectora contrasta el registro de llaves con las declaraciones y cierra el caso del teatro Meridiano.",
     rooms: [
       {
         id: "01",
+        alt: "Teléfono descolgado en el guardarropa del teatro.",
         name: "La llamada de cierre",
         type: "Cronología",
         scene:
@@ -127,6 +146,8 @@ Nexus.adventures = [
       },
       {
         id: "02",
+        alt: "Llaves antiguas sobre el registro de préstamos.",
+        accessAlt: "Pasillo de alfombra roja hacia el guardarropa.",
         name: "El libro de llaves",
         type: "Cadena de custodia",
         scene:
@@ -140,6 +161,8 @@ Nexus.adventures = [
       },
       {
         id: "03",
+        alt: "Puesto de regiduría junto al telón.",
+        accessAlt: "Escalera de hierro hacia la tramoya.",
         name: "La hoja de regiduría",
         type: "Coartadas",
         scene:
@@ -153,6 +176,8 @@ Nexus.adventures = [
       },
       {
         id: "04",
+        alt: "Fotografías del teatro unidas por hilos sobre un tablero.",
+        accessAlt: "Puerta abierta al archivo del teatro.",
         name: "La última declaración",
         type: "Resolución del caso",
         scene:

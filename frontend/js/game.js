@@ -2,105 +2,91 @@
   let clockInterval;
   let clearedRoom = null;
 
+  function scene(adventure, shot, title, caption, alt) {
+    const src = shot
+      ? "escenas/" + adventure.id + "-" + shot
+      : adventure.id + "-1440";
+    return `<header class="stage">
+      <img class="scene-photo" src="assets/images/${src}.jpg" alt="${alt}" fetchpriority="high">
+      <div class="stage-title"><p class="eyebrow">${caption}</p><h1>${title}</h1></div>
+    </header>`;
+  }
+
   function teamView(adventure, s) {
     if (s && !s.completed) return roomView(adventure, s);
-    return (
-      pageHeading(
-        adventure.name.toUpperCase(),
-        "Forma tu equipo",
-        adventure.intro,
-        adventure,
-      ) +
-      `<div class="game-layout"><section class="card"><form id="team-form">
+    return `<article class="play">
+      ${scene(adventure, "", adventure.name, adventure.genre, adventure.sceneAlt)}
+      <section class="desk">
+        <p class="lead">${adventure.intro}</p>
+        <ol class="itinerary">${adventure.rooms.map((r) => `<li><b>${r.id}</b> ${r.name}</li>`).join("")}</ol>
+        <form id="team-form">
         <label for="team-name">Nombre del equipo</label>
         <input id="team-name" name="name" required maxlength="32" autocomplete="off" placeholder="Ej. Vector Azul" aria-describedby="name-help">
         <p class="helper" id="name-help">Hasta 32 caracteres. El reloj comienza al entrar.</p>
         <button class="btn primary">Empezar aventura <span aria-hidden="true">→</span></button>
-      </form></section>${routePanel(adventure)}</div><a class="back" href="#inicio">← Elegir otra aventura</a>`
-    );
+        </form><a class="back" href="#inicio">← Elegir otra aventura</a>
+      </section></article>`;
   }
 
   function progress(s, adventure) {
-    return `<aside class="card progress"><p class="eyebrow violet">EQUIPO</p><h2>${escapeText(s.name)}</h2>
-      <dl class="telemetry"><div><dt>Tiempo en sala y en tránsito</dt><dd class="live-clock" data-clock>${Nexus.time(elapsed(s))}</dd></div>
-      <div><dt>Penalizaciones</dt><dd class="penalty" data-penalty>+${Nexus.time(s.penaltySeconds)}</dd></div></dl>
-      <h3>Progreso del equipo</h3><ol class="steps">${adventure.rooms
+    return `<aside class="progress" aria-label="Estado de la partida">
+      <strong>${escapeText(s.name)}</strong>
+      <span class="live-clock" aria-label="Tiempo transcurrido" data-clock>${Nexus.time(elapsed(s))}</span>
+      <span class="penalty" aria-label="Penalización" data-penalty>+${Nexus.time(s.penaltySeconds)}</span>
+      <ol class="steps">${adventure.rooms
         .map((r, i) => {
-          const status =
+          const state =
             i < s.solvedPuzzles.length
               ? "Completada"
               : i === s.solvedPuzzles.length
                 ? "En curso"
                 : "Bloqueada";
-          return `<li class="step-${i < s.solvedPuzzles.length ? "done" : i === s.solvedPuzzles.length ? "on" : "off"}"><b>${r.id}</b><span>${r.name}<small>${status}</small></span></li>`;
+          return `<li data-state="${state}" title="${r.name} · ${state}"><span>${r.name} · ${state}</span></li>`;
         })
-        .join("")}</ol></aside>`;
+        .join("")}</ol>
+    </aside>`;
   }
 
   function roomView(adventure, s) {
     if (!s) return teamView(adventure, s);
     if (s.completed) return victory(adventure, s);
-    if (
-      clearedRoom?.teamId === s.teamId &&
-      clearedRoom.index === s.solvedPuzzles.length - 1
-    ) {
-      return (
-        pageHeading(
-          "ACCESO CONCEDIDO",
-          "Prueba completada",
-          "El equipo ha desbloqueado la siguiente sala.",
-          adventure,
-        ) +
-        `<div class="game-layout"><section class="card success"><p class="eyebrow">SALA ${adventure.rooms[s.solvedPuzzles.length].id} DISPONIBLE</p>
-        <h2>${adventure.rooms[s.solvedPuzzles.length].name}</h2><button class="btn primary" id="next-room">Entrar en la sala <span aria-hidden="true">→</span></button></section>${progress(s, adventure)}</div>`
-      );
+    const index = s.solvedPuzzles.length;
+    const r = adventure.rooms[index];
+    if (clearedRoom?.teamId === s.teamId && clearedRoom.index === index - 1) {
+      return `<article class="play">
+        ${scene(adventure, "paso" + index, "Prueba completada", adventure.name, r.accessAlt)}
+        ${progress(s, adventure)}
+        <section class="desk success"><p class="eyebrow">Sala ${r.id} desbloqueada</p>
+        <h2>${r.name}</h2><button class="btn primary" id="next-room">Entrar en la sala <span aria-hidden="true">→</span></button></section>
+        </article>`;
     }
-    const r = adventure.rooms[s.solvedPuzzles.length];
     const hinted = s.hintedPuzzles.includes(r.id);
-    return (
-      pageHeading(
-        adventure.name.toUpperCase() +
-          " · SALA " +
-          r.id +
-          " / " +
-          String(adventure.rooms.length).padStart(2, "0"),
-        r.name,
-        r.scene,
-        adventure,
-      ) +
-      `<div class="game-layout"><section class="card puzzle" data-room="${s.solvedPuzzles.length}">
-        <p class="eyebrow violet">${r.type.toUpperCase()}</p>
+    return `<article class="play">
+      ${scene(adventure, r.id, r.name, adventure.name + " · Sala " + r.id + " / 0" + adventure.rooms.length, r.alt)}
+      ${progress(s, adventure)}
+      <section class="desk puzzle" data-room="${index}">
+        <p class="eyebrow">${r.type}</p><p class="lead">${r.scene}</p>
         <div class="signals" aria-label="Registro de la sala">${r.signals.map((v) => `<span>${v}</span>`).join("")}</div>
         <form id="answer-form"><label for="answer">${r.question}</label>
           <input id="answer" name="answer" required maxlength="120" autocomplete="off" placeholder="Escribe tu respuesta">
           <p id="feedback" role="status"></p><div class="actions"><button class="btn primary">Comprobar respuesta</button>
           <button type="button" class="btn secondary" id="hint" aria-controls="hint-text" aria-expanded="false">${hinted ? "Volver a ver pista" : "Solicitar pista (+60 s)"}</button></div>
         </form><p id="hint-text" class="hint" hidden><strong>Pista</strong> <span></span></p>
-      </section>${progress(s, adventure)}</div>`
-    );
+      </section></article>`;
   }
 
   function victory(adventure, s) {
     if (!s?.completed)
       return s ? roomView(adventure, s) : teamView(adventure, s);
 
-    return (
-      pageHeading(
-        adventure.name.toUpperCase() +
-          " · " +
-          s.solvedPuzzles.length +
-          " / " +
-          adventure.rooms.length,
-        adventure.win,
-        escapeText(s.name) + " · " + adventure.ending,
-        adventure,
-      ) +
-      `<section class="card result"><p class="eyebrow">TIEMPO FINAL</p><strong class="result-time">${Nexus.time(s.totalSeconds)}</strong>
+    return `<article class="play">
+      ${scene(adventure, "final", adventure.win, adventure.name, adventure.finalAlt)}
+      <section class="desk result"><p class="lead"><strong>${escapeText(s.name)}</strong> · ${adventure.ending}</p>
+      <p class="eyebrow">Tiempo final</p><strong class="result-time">${Nexus.time(s.totalSeconds)}</strong>
         <dl class="breakdown"><div><dt>Tiempo empleado</dt><dd>${Nexus.time(s.completedAt - s.startedAt)}</dd></div>
         <div><dt>Penalizaciones por pistas</dt><dd>+${Nexus.time(s.penaltySeconds)}</dd></div></dl>
         <div class="actions"><a href="#ranking/${adventure.id}" class="btn primary">Ver ranking <span aria-hidden="true">→</span></a><a href="#inicio" class="btn secondary">Elegir otra aventura</a></div>
-      </section>`
-    );
+      </section></article>`;
   }
 
   function elapsed(s) {

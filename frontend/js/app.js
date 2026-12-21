@@ -15,19 +15,6 @@ function escapeText(value) {
   );
 }
 
-function routePanel(adventure) {
-  return `<aside class="route-panel" aria-label="Ruta de las pruebas">
-    <div class="terminal-head"><span><b class="ticks" aria-hidden="true">///</b> PLANO DE ACCESO</span><span>${adventure.rooms.length} SALAS</span></div>
-    <div class="map-grid"><ol class="route-list">${adventure.rooms
-      .map(
-        (room) => `
-      <li><span class="node">${room.id}</span><div><small>SALA ${room.id}</small><strong>${room.name}</strong></div></li>`,
-      )
-      .join("")}</ol></div>
-    <div class="terminal-foot"><span class="dot"></span> RECORRIDO SECUENCIAL</div>
-  </aside>`;
-}
-
 function rankingRows(rows) {
   return rows
     .map(
@@ -58,48 +45,43 @@ const rules = [
   ],
 ];
 
-function adventureMenu() {
-  return `<section class="route-panel adventure-menu" aria-labelledby="menu-title">
-    <div class="terminal-head"><h2 id="menu-title">Elige tu escape room</h2></div>
-    <ul class="map-grid adventure-list">${adventures
+function home() {
+  const summaries = {
+    nexus: "Descifra las señales y abre la compuerta del laboratorio.",
+    junior: "La IA va a ocupar tu puesto. Sal de la oficina con tu contrato.",
+    meridiano: "Reconstruye el asesinato de la directora de un teatro.",
+  };
+  return `<header class="lobby">
+    <div><p class="eyebrow">Escape room cooperativo</p>
+    <h1>Elige tu <em>aventura</em></h1></div>
+    <a class="text-link" href="#protocolo">Cómo jugar <span aria-hidden="true">↗</span></a>
+    </header>
+    <ul class="posters">${adventures
       .map((a) => {
         const session = Nexus.api.saved(a.id);
-        const action =
-          session && !session.completed
-            ? session.room
-              ? "Continuar · Sala " + session.room
-              : "Continuar"
-            : a.rooms.length + " salas";
+        const resume = session && !session.completed;
+        const action = resume
+          ? session.room
+            ? "Continuar · Sala " + session.room
+            : "Continuar"
+          : "Entrar";
         return `<li><a href="#equipo/${a.id}" class="choice theme-${a.id}">
-        <img class="choice-photo" src="assets/images/${a.id}-480.jpg" alt="" width="480" height="270">
-        <span><small>${a.genre}</small><strong>${a.name}</strong></span>
-        <span class="choice-action">${action} <b aria-hidden="true">→</b></span></a></li>`;
+        <img src="assets/images/${a.id}-1440.jpg" alt="${a.sceneAlt}">
+        <span class="room-count">${a.rooms.length} salas</span>
+        <div class="poster-copy"><small>${a.genre}</small>
+        <h2>${a.name}</h2><p>${summaries[a.id]}</p>
+        <span class="choice-action">${action} <b aria-hidden="true">→</b></span></div>
+        </a></li>`;
       })
       .join("")}</ul>
-  </section>`;
+    <div class="lobby-foot"><span>Una pista por sala <b>+60 s</b></span><a class="text-link" href="#ranking">Ver ranking <span aria-hidden="true">→</span></a></div>
+    <section class="records"><h2>Récords de La instalación</h2><div data-ranking role="status">Cargando tiempos…</div></section>`;
 }
 
-function home() {
-  return `<section class="hero"><div class="hero-copy">
-    <p class="eyebrow"><span class="short-line"></span> ESCAPE ROOM COOPERATIVO</p>
-    <h1 class="wordmark">NEXUS <em>ROOM</em></h1>
-    <p class="lead">Escapa de una instalación secreta, gánate un contrato o resuelve un asesinato entre bastidores. Elige la historia que jugará tu equipo.</p>
-    <div class="actions"><a class="btn primary" href="#protocolo">Cómo jugar <span aria-hidden="true">→</span></a><a class="btn secondary" href="#ranking">Ver ranking</a></div>
-  </div>${adventureMenu()}</section>
-  <div class="metrics"><div><strong>03</strong><span>Aventuras<br>disponibles</span></div><div><strong>01</strong><span>Pista<br>por sala</span></div><div><strong>+60<small>s</small></strong><span>Penalización<br>por pista</span></div></div>
-  <div class="home-bottom"><section class="card"><p class="eyebrow violet">REGLAMENTO</p><h2>Protocolo de juego</h2>
-    <ul class="brief-rules">${rules.map((r) => `<li>${r[0]}</li>`).join("")}</ul><a class="text-link" href="#protocolo">Leer protocolo <span aria-hidden="true">→</span></a></section>
-  <section class="card"><p class="eyebrow violet">CLASIFICACIÓN</p><h2>Récords de La instalación</h2><div data-ranking role="status">Cargando tiempos…</div><a class="text-link" href="#ranking">Ranking completo <span aria-hidden="true">→</span></a></section></div>`;
-}
-
-function pageHeading(label, title, description, adventure) {
-  const copy = `<p class="eyebrow"><span class="short-line"></span>${label}</p><h1>${title}</h1><p class="lead">${description}</p>`;
-  if (!adventure) return `<header class="page-head">${copy}</header>`;
-  const path = "assets/images/" + adventure.id;
-  return `<header class="page-head scene-head">
-    <img class="scene-photo" src="${path}-1440.jpg" srcset="${path}-480.jpg 480w, ${path}-1440.jpg 1440w"
-      sizes="(max-width: 680px) 100vw, (max-width: 1200px) 52vw, 640px" width="1440" height="810" alt="${adventure.sceneAlt}">
-    <div class="scene-copy">${copy}</div></header>`;
+function pageHeading(label, title, description) {
+  const scene = title === "Ranking" ? "exterior" : "protocolo";
+  return `<header class="page-head"><img src="assets/images/escenas/${scene}.jpg" alt="">
+    <div><p class="eyebrow">${label}</p><h1>${title}</h1><p class="lead">${description}</p></div></header>`;
 }
 
 function ranking(adventure) {
@@ -132,7 +114,7 @@ function protocol() {
   );
 }
 
-async function loadRanking(container, id, limit) {
+async function loadRanking(container, id, limit = 10) {
   try {
     const { ranking } = await Nexus.api.rank(id);
     container.innerHTML = ranking.length
@@ -166,6 +148,7 @@ async function renderPage(moveFocus = true) {
     ...Nexus.gamePages,
   };
   const page = Object.hasOwn(pages, route) ? route : "inicio";
+  main.dataset.theme = Object.hasOwn(Nexus.gamePages, page) ? adventure.id : "";
   let session = null;
   if (Object.hasOwn(Nexus.gamePages, page)) {
     main.innerHTML = '<p role="status">Consultando la partida…</p>';
@@ -181,12 +164,10 @@ async function renderPage(moveFocus = true) {
   }
   main.innerHTML = pages[page](adventure, session);
   const container = main.querySelector("[data-ranking]");
-  if (container)
-    loadRanking(
-      container,
-      page === "inicio" ? adventures[0].id : adventure.id,
-      page === "inicio" ? 3 : 10,
-    );
+  if (container) {
+    if (page === "inicio") loadRanking(container, adventures[0].id, 3);
+    else loadRanking(container, adventure.id);
+  }
   document.querySelectorAll(".bar nav a").forEach((link) => {
     const target = link.hash.split("/")[0];
     if (target === "#ranking") link.hash = "#ranking/" + adventure.id;
