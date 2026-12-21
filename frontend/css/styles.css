@@ -766,23 +766,6 @@ dd {
 .puzzle label {
   line-height: 1.5;
 }
-.demo-setting {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-}
-.demo-setting label {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-.demo-setting select {
-  width: auto;
-  max-width: 100%;
-  font-size: 13px;
-  padding: 8px;
-}
 .puzzle .actions {
   margin-top: 15px;
 }
@@ -830,11 +813,6 @@ dd {
 @media (max-width: 680px) {
   .game-layout {
     grid-template-columns: 1fr;
-  }
-  .demo-setting {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
   }
   .signals span {
     padding: 9px;
@@ -994,3 +972,5 @@ dd {
 .ranking-tabs a {
   min-height: 40px;
 }
+
+button:disabled { opacity: .65; cursor: wait; }

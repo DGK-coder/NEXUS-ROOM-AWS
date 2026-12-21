@@ -1,4 +1,3 @@
-// Expedientes de juego. Los enunciados y pistas son públicos en la demo.
 window.Nexus = {};
 Nexus.adventures = [
   {
@@ -20,7 +19,6 @@ Nexus.adventures = [
           "El lector de acceso ha perdido el último pulso de su secuencia.",
         question: "¿Qué valor debe emitir el siguiente pulso?",
         signals: ["02", "06", "12", "20", "??"],
-        hint: "Compara la diferencia entre dos pulsos seguidos. Observa cómo cambia.",
       },
       {
         id: "02",
@@ -30,7 +28,6 @@ Nexus.adventures = [
           "Los cuatro registros se copiaron durante un corte de corriente. Uno perdió la sincronía.",
         question: "¿Qué canal contiene una señal que no alterna?",
         signals: ["A · 1010", "B · 0101", "C · 1001", "D · 0101"],
-        hint: "Revisa cada canal de izquierda a derecha y busca dos pulsos iguales consecutivos.",
       },
       {
         id: "03",
@@ -40,29 +37,11 @@ Nexus.adventures = [
           "Solo una salida recibe corriente. El registro confirma que la salida activa está entre B y D y que D está fuera de servicio.",
         question: "¿Qué salida debes activar para abrir la compuerta?",
         signals: ["SALIDA A", "SALIDA B", "SALIDA C", "SALIDA D"],
-        hint: "Lee «entre B y D» como una posición en la fila de salidas, con los extremos excluidos.",
       },
-    ],
-    ranking: [
-      { name: "Vector Cero", total: 432, penalty: 0 },
-      { name: "Órbita", total: 486, penalty: 60 },
-      { name: "Fase Fantasma", total: 519, penalty: 0 },
-      { name: "Umbral", total: 568, penalty: 60 },
-      { name: "Circuito Sur", total: 612, penalty: 60 },
-      { name: "Quásar", total: 674, penalty: 0 },
-      { name: "Punto Ciego", total: 721, penalty: 120 },
-      { name: "Delta Gris", total: 789, penalty: 60 },
-      { name: "Frecuencia Uno", total: 823, penalty: 120 },
-      { name: "Materia Oscura", total: 907, penalty: 180 },
     ],
   },
   {
     id: "junior",
-    ranking: [
-      { name: "Café Doble", total: 615, penalty: 60 },
-      { name: "Turno de Tarde", total: 689, penalty: 0 },
-      { name: "Los Becarios", total: 738, penalty: 120 },
-    ],
     name: "El último junior",
     sceneAlt: "Una silla vacía frente a un monitor violeta y un contrato bajo la lámpara del escritorio.",
     genre: "Oficina automatizada",
@@ -80,7 +59,6 @@ Nexus.adventures = [
           "La IA ha cancelado tu tarjeta de visita. Recepción te deja pasar si identificas el turno que falta en el registro de entrevistas.",
         question: "¿Qué número debe llevar tu pase?",
         signals: ["09:00 · 14", "09:15 · 17", "09:30 · 20", "09:45 · ?"],
-        hint: "Lee los números de pase de dos turnos consecutivos.",
       },
       {
         id: "02",
@@ -94,7 +72,6 @@ Nexus.adventures = [
           "T18 · 09:05 · bloqueo total",
           "T23 · 09:20 · bloqueo total",
         ],
-        hint: "Filtra por el impacto antes de comparar las horas.",
       },
       {
         id: "03",
@@ -107,7 +84,6 @@ Nexus.adventures = [
           "Tu reunión · 12:00–12:10",
           "Reunión de personal · 12:40–13:00",
         ],
-        hint: "Marca las dos reuniones en una sola línea de tiempo y busca un hueco continuo.",
       },
       {
         id: "04",
@@ -121,17 +97,11 @@ Nexus.adventures = [
           "J-27 · parcial · 12 meses · revisión mes 6",
           "J-31 · completa · 12 meses · revisión mes 6",
         ],
-        hint: "Coteja cada cláusula con la oferta aprobada antes de escoger la copia.",
       },
     ],
   },
   {
     id: "meridiano",
-    ranking: [
-      { name: "Fila Cero", total: 512, penalty: 0 },
-      { name: "Candilejas", total: 611, penalty: 60 },
-      { name: "La Tramoya", total: 708, penalty: 120 },
-    ],
     name: "El caso Meridiano",
     sceneAlt: "Desde los bastidores se ven el escenario vacío, los telones rojos y un manojo de llaves sobre la mesa de regiduría.",
     genre: "Investigación criminal",
@@ -154,7 +124,6 @@ Nexus.adventures = [
           "21:18 · fin de función y hallazgo",
           "21:24 · llegada de la inspectora",
         ],
-        hint: "Localiza la última señal de vida y la primera constancia del hallazgo.",
       },
       {
         id: "02",
@@ -168,7 +137,6 @@ Nexus.adventures = [
           "F19 · acero · dos muescas",
           "F24 · latón · dos muescas",
         ],
-        hint: "El material y el número de muescas deben coincidir en la misma ficha.",
       },
       {
         id: "03",
@@ -182,7 +150,6 @@ Nexus.adventures = [
           "Bruno · en cabina de 21:09 a 21:14",
           "Celia · en el foso de 21:11 a 21:19",
         ],
-        hint: "Para descartar a alguien, su testigo debe cubrir los seis minutos enteros.",
       },
       {
         id: "04",
@@ -197,7 +164,6 @@ Nexus.adventures = [
           "Bruno · pase Telón · «No salí de la cabina»",
           "Celia · pase Eco · «Estuve en el foso»",
         ],
-        hint: "Relaciona el alias registrado en el archivo con la declaración de su titular.",
       },
     ],
   },

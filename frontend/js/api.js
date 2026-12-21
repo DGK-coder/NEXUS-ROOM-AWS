@@ -1,117 +1,72 @@
-// El adaptador solo reproduce resultados de muestra. No contiene soluciones.
-function makeDemo(adventure) {
-  // Conserva la clave de la primera versión para recuperar las partidas originales.
-  const key =
-    adventure.id === "nexus"
-      ? "nexus-room.demo.v1"
-      : "nexus-room.demo.v1." + adventure.id;
-  let memory = { session: null, finishes: [] };
-  let memoryOnly = false;
+(() => {
+  const base = "https://qg7iqayvm0.execute-api.us-east-1.amazonaws.com";
+  const memory = new Map();
+  let temporary = false;
 
-  function read() {
-    if (memoryOnly) return memory;
+  async function request(path, data) {
+    const options = {signal: AbortSignal.timeout(22000)};
+    if (data) {
+      options.method = "POST";
+      options.headers = {"Content-Type":"application/json"};
+      options.body = JSON.stringify(data);
+    }
+    let response, body;
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return memory;
-      const saved = JSON.parse(raw);
-      const s = saved?.session;
-      if (
-        Array.isArray(saved?.finishes) &&
-        (!s ||
-          (typeof s.name === "string" &&
-            typeof s.teamId === "string" &&
-            Number.isFinite(s.startedAt) &&
-            Array.isArray(s.hints) &&
-            Number.isInteger(s.solved) &&
-            s.solved >= 0 &&
-            s.solved <= adventure.rooms.length))
-      )
-        memory = saved;
+      response = await fetch(base + path, options);
+      body = await response.json();
     } catch {
-      /* En modo privado la demostración puede continuar en memoria. */
+      throw new Error("No se pudo contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.");
     }
-    return memory;
+    if (!response.ok) {
+      const error = new Error(body.error || "El servidor no pudo completar la petición.");
+      error.status = response.status;
+      throw error;
+    }
+    return body;
   }
 
-  function save(data) {
-    memory = data;
+  function saved(id) {
+    if (temporary) return memory.get(id);
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      return JSON.parse(localStorage.getItem("nexus.live."+id));
     } catch {
-      memoryOnly = true;
-      document.querySelector(".system").textContent = "DEMO · SIN GUARDAR";
+      return memory.get(id);
     }
   }
 
-  function create(name) {
-    const data = read();
-    if (data.session && !data.session.completedAt) return;
-    data.session = {
-      teamId: crypto.randomUUID?.() || "demo-" + Date.now(),
-      name,
-      startedAt: Date.now(),
-      completedAt: null,
-      hints: [],
-      solved: 0,
-    };
-    save(data);
-  }
-
-  function hint(roomIndex) {
-    const data = read();
-    const s = data.session;
-    if (
-      !s ||
-      s.completedAt ||
-      s.solved !== roomIndex ||
-      s.hints.includes(roomIndex)
-    )
-      return;
-    s.hints.push(roomIndex);
-    save(data);
-  }
-
-  function times(s) {
-    const elapsed = Math.max(
-      0,
-      Math.floor(((s.completedAt || Date.now()) - s.startedAt) / 1000),
-    );
-    const penalty = s.hints.length * 60;
-    return { elapsed, penalty, total: elapsed + penalty };
-  }
-
-  function advance(roomIndex) {
-    const data = read();
-    const s = data.session;
-    if (!s || s.completedAt || s.solved !== roomIndex) return;
-    s.solved++;
-    if (s.solved === adventure.rooms.length) {
-      s.completedAt = Date.now();
-      data.finishes.push({ name: s.name, ...times(s) });
-      data.finishes.sort((a, b) => a.total - b.total);
-      data.finishes = data.finishes.slice(0, 10);
+  function remember(team) {
+    const id = team.adventureId;
+    const state = {teamId:team.teamId, completed:team.completed, room:team.solvedPuzzles.length+1};
+    try {
+      memory.set(id,state);
+      localStorage.setItem("nexus.live."+id, JSON.stringify(state));
+    } catch {
+      temporary = true;
+      document.querySelector(".system").textContent="SESIÓN TEMPORAL";
     }
-    save(data);
   }
 
-  return {
-    session: () => read().session,
-    active: () => {
-      const session = read().session;
-      return Boolean(session && !session.completedAt);
-    },
-    ranking: () =>
-      [...adventure.ranking, ...read().finishes]
-        .sort((a, b) => a.total - b.total)
-        .slice(0, 10),
-    create,
-    hint,
-    advance,
-    times,
+  async function restore(id) {
+    const ref = saved(id);
+    if (!ref?.teamId) return null;
+    try {
+      const team = await request("/equipos/"+encodeURIComponent(ref.teamId));
+      if (team.adventureId !== id) return null;
+      remember(team);
+      return team;
+    } catch(error) {
+      if(error.status !== 404) throw error;
+      memory.delete(id);
+      if (!temporary) localStorage.removeItem("nexus.live."+id);
+      return null;
+    }
+  }
+
+  Nexus.api = {
+    saved, remember, restore,
+    create: (adventureId,name) => request("/equipos",{name,adventureId}),
+    rank: id => request("/ranking?adventureId="+encodeURIComponent(id)),
+    hint: (teamId,puzzleId) => request("/equipos/"+teamId+"/pistas",{puzzleId}),
+    answer: (teamId,puzzleId,answer) => request("/equipos/"+teamId+"/respuestas",{puzzleId,answer})
   };
-}
-
-const demos = new Map(
-  Nexus.adventures.map((adventure) => [adventure.id, makeDemo(adventure)]),
-);
-Nexus.demoFor = (adventure) => demos.get(adventure.id);
+})();
