@@ -1,6 +1,6 @@
 # NEXUS ROOM
 
-**[Jugar a NEXUS ROOM en Amazon S3](https://nexus-room-qg7iqayvm0.s3.us-east-1.amazonaws.com/index.html)**
+**[Jugar a NEXUS ROOM en Amazon S3](https://nexus-room-dgd.s3.us-east-1.amazonaws.com/index.html)**
 
 Usa siempre el mismo enlace y navegador para retomar la partida. El frontend se sirve desde S3 y la disponibilidad de la API depende del laboratorio de AWS Academy.
 
@@ -56,6 +56,6 @@ Lambda distingue los guiones de códigos e intervalos de los signos de resta. El
 
 ## Fase 6 · Publicación en S3
 
-El bucket `nexus-room-qg7iqayvm0` en `us-east-1` sirve [el sitio estático](http://nexus-room-qg7iqayvm0.s3-website-us-east-1.amazonaws.com/) con `index.html` como documento inicial. El enlace principal utiliza la dirección HTTPS del objeto de entrada. La política concede lectura pública únicamente a los 37 archivos HTML, CSS, JavaScript y JPEG publicados. Al añadir archivos hay que actualizar la lista de objetos permitidos.
+El bucket `nexus-room-dgd` en `us-east-1` sirve [el sitio estático](http://nexus-room-dgd.s3-website-us-east-1.amazonaws.com/) con `index.html` como documento inicial. El enlace principal utiliza la dirección HTTPS del objeto de entrada. La política concede lectura pública únicamente a los 37 archivos HTML, CSS, JavaScript y JPEG publicados. Al añadir archivos hay que actualizar la lista de objetos permitidos.
 
 En Edge se completaron las once pruebas desde cada una de las dos direcciones públicas de S3. Se verificaron las imágenes, el rechazo de respuestas incorrectas, la recuperación tras recargar, las pistas, el tiempo final y la clasificación de las tres aventuras.
