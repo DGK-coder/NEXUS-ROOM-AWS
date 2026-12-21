@@ -1,0 +1,25 @@
+{
+  "TableName": "NexusRoomEquipos",
+  "BillingMode": "PAY_PER_REQUEST",
+  "AttributeDefinitions": [
+    { "AttributeName": "teamId", "AttributeType": "S" },
+    { "AttributeName": "adventureId", "AttributeType": "S" },
+    { "AttributeName": "totalSeconds", "AttributeType": "N" }
+  ],
+  "KeySchema": [
+    { "AttributeName": "teamId", "KeyType": "HASH" }
+  ],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName": "RankingPorAventura",
+      "KeySchema": [
+        { "AttributeName": "adventureId", "KeyType": "HASH" },
+        { "AttributeName": "totalSeconds", "KeyType": "RANGE" }
+      ],
+      "Projection": {
+        "ProjectionType": "INCLUDE",
+        "NonKeyAttributes": ["name", "penaltySeconds"]
+      }
+    }
+  ]
+}
