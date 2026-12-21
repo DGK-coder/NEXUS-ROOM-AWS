@@ -130,13 +130,17 @@ function protocol() {
   );
 }
 
-async function loadRanking(container,id,limit) {
+async function loadRanking(container, id, limit) {
   try {
-    const {ranking} = await Nexus.api.rank(id);
-    container.innerHTML = ranking.length ? rankingTable(ranking.slice(0,limit)) : "Aún no hay equipos que hayan terminado esta aventura.";
+    const { ranking } = await Nexus.api.rank(id);
+    container.innerHTML = ranking.length
+      ? rankingTable(ranking.slice(0, limit))
+      : "Aún no hay equipos que hayan terminado esta aventura.";
   } catch {
-    container.innerHTML = 'No se pudo cargar el ranking. <button class="btn secondary">Reintentar</button>';
-    container.querySelector("button").onclick = () => loadRanking(container,id,limit);
+    container.innerHTML =
+      'No se pudo cargar el ranking. <button class="btn secondary">Reintentar</button>';
+    container.querySelector("button").onclick = () =>
+      loadRanking(container, id, limit);
   }
 }
 
@@ -161,21 +165,26 @@ async function renderPage(moveFocus = true) {
   };
   const page = Object.hasOwn(pages, route) ? route : "inicio";
   let session = null;
-  if (Object.hasOwn(Nexus.gamePages,page)) {
+  if (Object.hasOwn(Nexus.gamePages, page)) {
     main.innerHTML = '<p role="status">Consultando la partida…</p>';
     try {
       session = await Nexus.api.restore(adventure.id);
     } catch (error) {
-      if(turn !== navigation) return;
+      if (turn !== navigation) return;
       main.innerHTML = `<p role="alert">${escapeText(error.message)}</p><button class="btn primary">Reintentar</button>`;
       main.querySelector("button").onclick = () => renderPage();
       return;
     }
-    if(turn !== navigation) return;
+    if (turn !== navigation) return;
   }
-  main.innerHTML = pages[page](adventure,session);
+  main.innerHTML = pages[page](adventure, session);
   const container = main.querySelector("[data-ranking]");
-  if(container) loadRanking(container,page==="inicio" ? adventures[0].id : adventure.id,page==="inicio"?3:10);
+  if (container)
+    loadRanking(
+      container,
+      page === "inicio" ? adventures[0].id : adventure.id,
+      page === "inicio" ? 3 : 10,
+    );
   document.querySelectorAll(".bar nav a").forEach((link) => {
     const target = link.hash.split("/")[0];
     if (target === "#ranking") link.hash = "#ranking/" + adventure.id;
@@ -185,7 +194,7 @@ async function renderPage(moveFocus = true) {
   document.title =
     (main.querySelector("h1")?.textContent.trim() || "Inicio") +
     " · NEXUS ROOM";
-  Nexus.bindGame(adventure,session);
+  Nexus.bindGame(adventure, session);
   if (moveFocus) {
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);

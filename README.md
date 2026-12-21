@@ -8,37 +8,30 @@ Tres escape rooms por equipos. Elige un recorrido desde la portada.
 | **El último junior**  | Cuatro salas de oficina para conservar tu puesto frente a la IA y salir con el contrato firmado.                                                                       |
 | **El caso Meridiano** | Cuatro pasos para investigar el asesinato de la directora de un teatro: reconstruir la cronología, rastrear una llave, contrastar coartadas e identificar al culpable. |
 
-## Fase 1 · Interfaz de demostración
+## Jugar con la API de AWS
 
-El frontend utiliza HTML, CSS y JavaScript sin dependencias de ejecución. La sesión de ejemplo se conserva en el navegador. El ranking y los resultados de esta fase son de demostración.
-
-### Abrir el proyecto
-
-Abre `frontend/index.html` en un navegador moderno o sirve la carpeta desde la raíz del repositorio:
+Desde la raíz del repositorio inicia un servidor que publique únicamente el frontend.
 
 ```sh
-python -m http.server 8000 --directory frontend
+python -m http.server 8000 --bind 127.0.0.1 --directory frontend
 ```
 
+Abre [NEXUS ROOM](http://127.0.0.1:8000/) y elige una aventura. La conexión requiere acceso a Internet y la API de AWS Academy operativa. El navegador usa el origen HTTP local autorizado por CORS.
 
-## Recorrer la demo
+## Partidas y clasificación
 
-1. En **Elige tu escape room**, selecciona una aventura. Consulta su recorrido, registra el nombre del equipo y pulsa **Empezar aventura** para arrancar el cronómetro.
-2. En cada sala, inspecciona el registro e introduce una respuesta. El selector **Resultado simulado** permite probar tanto el rechazo como la aceptación. Ninguna solución se distribuye con el frontend.
-3. Solicita una pista para ver el texto de ayuda y los 60 segundos de penalización de ejemplo. Volver a consultarla mantiene la misma penalización.
-4. Recarga la página o vuelve al inicio para comprobar la recuperación de la sesión. Puedes alternar entre aventuras desde la portada y retomar cada partida. Su reloj sigue corriendo mientras estás fuera. Al aceptar la última prueba de un recorrido aparece el desglose de tiempos y se cierra la partida.
-5. Consulta el **Ranking** para ver hasta diez resultados por aventura, incluidos los equipos de muestra. Puedes iniciar otra partida con un identificador nuevo.
+Elige un nombre de equipo para iniciar el cronómetro. Cada pista añade 60 segundos una sola vez. Puedes volver a consultar la pista tras recargar la página. El tiempo sigue corriendo mientras estés fuera de la partida.
 
-## Archivos de esta fase
+El navegador guarda una referencia por aventura. Usa el mismo navegador y la misma dirección para continuar. La API recupera el progreso de DynamoDB, comprueba cada respuesta y devuelve el tiempo final. El ranking muestra los diez mejores resultados por aventura.
 
-| Archivo                     | Responsabilidad                                                   |
-| --------------------------- | ----------------------------------------------------------------- |
-| `frontend/index.html`       | Estructura de la página, cabecera, navegación y pie.              |
-| `frontend/css/styles.css`   | Identidad visual, diseño responsive, foco y transiciones.         |
-| `frontend/js/app.js`        | Navegación, portada, protocolo y ranking.                         |
-| `frontend/js/game.js`       | Registro de equipo, interacción con las salas, pistas y victoria. |
-| `frontend/js/adventures.js` | Historias, pruebas, pistas, desenlaces y equipos de muestra.      |
-| `frontend/js/api.js`        | Sesiones locales y resultados independientes para cada aventura.  |
-| `frontend/js/timer.js`      | Presentación del tiempo en minutos y segundos.                    |
+## Estructura
 
-Los tiempos y penalizaciones de esta fase sirven para probar la interfaz. En fases posteriores, ya que este proyecto se implementará correctamente gracias a AWS, mediante: Lambda validará las respuestas y calculará los resultados oficiales, API Gateway expondrá las rutas y DynamoDB conservará las partidas. La interfaz se podrá alojar en S3.
+- `frontend/index.html` y `frontend/css/styles.css` definen la interfaz.
+- `frontend/js/adventures.js` contiene las historias y los enunciados.
+- `frontend/js/api.js` gestiona las peticiones HTTP y las referencias de sesión.
+- `frontend/js/app.js`, `game.js` y `timer.js` gestionan las pantallas, la interacción y el cronómetro.
+- [Backend](backend/README.md) describe la configuración de API Gateway, Lambda y DynamoDB.
+
+## Verificación de la fase 4
+
+Se completaron las once pruebas en Edge desde el frontend servido por HTTP. Se comprobaron respuestas incorrectas, pistas repetidas, recuperación tras recarga, tiempos de victoria y resultados del ranking contra los registros de DynamoDB. Los equipos temporales se retiraron al terminar.

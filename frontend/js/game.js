@@ -2,8 +2,8 @@
   let clockInterval;
   let clearedRoom = null;
 
-  function teamView(adventure,s) {
-    if (s && !s.completed) return roomView(adventure,s);
+  function teamView(adventure, s) {
+    if (s && !s.completed) return roomView(adventure, s);
     return (
       pageHeading(
         adventure.name.toUpperCase(),
@@ -37,9 +37,9 @@
         .join("")}</ol></aside>`;
   }
 
-  function roomView(adventure,s) {
-    if (!s) return teamView(adventure,s);
-    if (s.completedAt) return victory(adventure,s);
+  function roomView(adventure, s) {
+    if (!s) return teamView(adventure, s);
+    if (s.completedAt) return victory(adventure, s);
     if (
       clearedRoom?.teamId === s.teamId &&
       clearedRoom.index === s.solvedPuzzles.length - 1
@@ -80,8 +80,9 @@
     );
   }
 
-  function victory(adventure,s) {
-    if (!s?.completedAt) return s ? roomView(adventure,s) : teamView(adventure,s);
+  function victory(adventure, s) {
+    if (!s?.completedAt)
+      return s ? roomView(adventure, s) : teamView(adventure, s);
 
     return (
       pageHeading(
@@ -103,15 +104,17 @@
   }
 
   function elapsed(s) {
-    return Math.max(0, Date.now()/1000 - s.startedAt);
+    return Math.max(0, Date.now() / 1000 - s.startedAt);
   }
 
   Nexus.stopClock = () => clearInterval(clockInterval);
 
-  function bindGame(adventure,s) {
+  function bindGame(adventure, s) {
     const clock = main.querySelector("[data-clock]");
     if (clock) {
-      clockInterval = setInterval(() => {clock.textContent = Nexus.time(elapsed(s));},500);
+      clockInterval = setInterval(() => {
+        clock.textContent = Nexus.time(elapsed(s));
+      }, 500);
     }
 
     main.querySelector("#next-room")?.addEventListener("click", () => {
@@ -122,70 +125,74 @@
     const form = main.querySelector("form");
     if (!form) return;
     const input = form.querySelector("input");
-    const feedback = form.querySelector("#feedback") || document.createElement("p");
+    const feedback =
+      form.querySelector("#feedback") || document.createElement("p");
     if (!feedback.isConnected) {
-      feedback.id="feedback";
-      feedback.setAttribute("role","status");
+      feedback.id = "feedback";
+      feedback.setAttribute("role", "status");
       form.append(feedback);
     }
     const hintButton = form.querySelector("#hint");
     const puzzleId = s?.currentPuzzleId;
     async function submit(action) {
-      if(form.hasAttribute("aria-busy")) return;
-      form.setAttribute("aria-busy","true");
+      if (form.hasAttribute("aria-busy")) return;
+      form.setAttribute("aria-busy", "true");
       const controls = form.querySelectorAll("button,input");
-      controls.forEach(control=>control.disabled=true);
+      controls.forEach((control) => (control.disabled = true));
       feedback.textContent = "Consultando…";
       try {
         await action();
-      } catch(error) {
-        if(!form.isConnected) return;
+      } catch (error) {
+        if (!form.isConnected) return;
         feedback.textContent = error.message;
-        if ([404,409].includes(error.status)) renderPage();
+        if ([404, 409].includes(error.status)) renderPage();
       } finally {
-        if(feedback.textContent === "Consultando…") feedback.textContent="";
-        controls.forEach(control=>control.disabled=false);
+        if (feedback.textContent === "Consultando…") feedback.textContent = "";
+        controls.forEach((control) => (control.disabled = false));
         form.removeAttribute("aria-busy");
       }
     }
 
-    hintButton?.addEventListener("click", () => submit(async () => {
-      const result = await Nexus.api.hint(s.teamId,puzzleId);
-      if(!form.isConnected) return;
-      const panel = main.querySelector("#hint-text");
-      panel.querySelector("span").textContent=result.hint;
-      panel.hidden=false;
-      hintButton.textContent="Pista consultada";
-      hintButton.setAttribute("aria-expanded","true");
-      main.querySelector("[data-penalty]").textContent="+"+Nexus.time(result.penaltySeconds);
-      panel.tabIndex=-1;
-      panel.focus();
-    }));
+    hintButton?.addEventListener("click", () =>
+      submit(async () => {
+        const result = await Nexus.api.hint(s.teamId, puzzleId);
+        if (!form.isConnected) return;
+        const panel = main.querySelector("#hint-text");
+        panel.querySelector("span").textContent = result.hint;
+        panel.hidden = false;
+        hintButton.textContent = "Pista consultada";
+        hintButton.setAttribute("aria-expanded", "true");
+        main.querySelector("[data-penalty]").textContent =
+          "+" + Nexus.time(result.penaltySeconds);
+        panel.tabIndex = -1;
+        panel.focus();
+      }),
+    );
 
-    form.addEventListener("submit",event=>{
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const value=input.value.trim();
-      if(!value) {
-        feedback.textContent="Completa el campo antes de continuar.";
+      const value = input.value.trim();
+      if (!value) {
+        feedback.textContent = "Completa el campo antes de continuar.";
         input.focus();
         return;
       }
-      submit(async()=>{
-        if(form.id==="team-form"){
-          const team=await Nexus.api.create(adventure.id,value);
+      submit(async () => {
+        if (form.id === "team-form") {
+          const team = await Nexus.api.create(adventure.id, value);
           Nexus.api.remember(team);
-          if(form.isConnected) goTo("sala/"+adventure.id);
+          if (form.isConnected) goTo("sala/" + adventure.id);
           return;
         }
-        const result=await Nexus.api.answer(s.teamId,puzzleId,value);
-        if(!result.correct){
-          feedback.textContent="Respuesta incorrecta. Vuelve a intentarlo.";
+        const result = await Nexus.api.answer(s.teamId, puzzleId, value);
+        if (!result.correct) {
+          feedback.textContent = "Respuesta incorrecta. Vuelve a intentarlo.";
           return;
         }
         Nexus.api.remember(result);
-        if(!form.isConnected) return;
-        clearedRoom={teamId:s.teamId,index:s.solvedPuzzles.length};
-        goTo((result.completed?"victoria/":"sala/")+adventure.id);
+        if (!form.isConnected) return;
+        clearedRoom = { teamId: s.teamId, index: s.solvedPuzzles.length };
+        goTo((result.completed ? "victoria/" : "sala/") + adventure.id);
       });
     });
   }
