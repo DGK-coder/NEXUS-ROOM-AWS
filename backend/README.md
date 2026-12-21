@@ -4,6 +4,8 @@ La tabla `NexusRoomEquipos` guarda una partida por `teamId`. El índice `Ranking
 
 ## Configuración de la función
 
+En AWS Academy se desplegó la función en `us-east-1` con el rol preexistente `LabRole`, 256 MB de memoria y un tiempo máximo de ejecución de 15 segundos. Los permisos indicados en la tabla describen los que necesita la aplicación. El laboratorio administra los permisos efectivos del rol compartido.
+
 | Parámetro | Valor |
 | --- | --- |
 | Nombre | `NexusRoomAPI` |
@@ -47,3 +49,9 @@ Lambda procesa eventos en formato HTTP API 2.0. El primer evento crea una partid
 | `GET /ranking` | `queryStringParameters.adventureId` para seleccionar la aventura. |
 
 Cada petición de escritura comprueba la revisión guardada. Si dos peticiones solicitan la misma pista a la vez, solo una añade la penalización. La partida finalizada queda cerrada. Los tiempos se expresan en segundos y las fechas en segundos Unix.
+
+## Verificación en AWS Academy
+
+Mediante invocaciones directas de Lambda se completaron las once pruebas de las tres aventuras. Se contrastaron los tiempos y el progreso con lecturas de DynamoDB. Dos peticiones simultáneas de la misma pista sumaron 60 segundos en total por partida. También se verificaron el rechazo de respuestas incorrectas, el bloqueo de pruebas fuera de orden y la protección de las partidas terminadas.
+
+Los equipos temporales aparecieron en sus clasificaciones y se eliminaron al finalizar. Se comprobó su retirada de la tabla y del índice.
