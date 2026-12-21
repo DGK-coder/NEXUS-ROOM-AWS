@@ -1,7 +1,7 @@
 (() => {
   const base = "https://qg7iqayvm0.execute-api.us-east-1.amazonaws.com";
   const memory = new Map();
-  let temporary = false;
+  const temporary = new Set();
 
   async function request(path, data) {
     const options = { signal: AbortSignal.timeout(22000) };
@@ -30,9 +30,25 @@
   }
 
   function saved(id) {
-    if (temporary) return memory.get(id);
+    if (temporary.has(id)) return memory.get(id);
     try {
-      return JSON.parse(localStorage.getItem("nexus.live." + id));
+      const state = JSON.parse(localStorage.getItem("nexus.live." + id));
+      if (
+        !state ||
+        typeof state.teamId !== "string" ||
+        !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(state.teamId)
+      ) {
+        return null;
+      }
+      const count = Nexus.adventures.find((a) => a.id === id).rooms.length;
+      if (
+        !Number.isInteger(state.room) ||
+        state.room < 1 ||
+        state.room > count
+      ) {
+        state.room = null;
+      }
+      return state;
     } catch {
       return memory.get(id);
     }
@@ -48,8 +64,9 @@
     try {
       memory.set(id, state);
       localStorage.setItem("nexus.live." + id, JSON.stringify(state));
+      temporary.delete(id);
     } catch {
-      temporary = true;
+      temporary.add(id);
       document.querySelector(".system").textContent = "SESIÓN TEMPORAL";
     }
   }
@@ -59,15 +76,18 @@
     if (!ref?.teamId) return null;
     try {
       const team = await request("/equipos/" + encodeURIComponent(ref.teamId));
-      if (team.adventureId !== id) return null;
-      remember(team);
-      return team;
+      if (team.adventureId === id) {
+        if (saved(id)?.teamId !== ref.teamId) return restore(id);
+        remember(team);
+        return team;
+      }
     } catch (error) {
       if (error.status !== 404) throw error;
-      memory.delete(id);
-      if (!temporary) localStorage.removeItem("nexus.live." + id);
-      return null;
     }
+    if (saved(id)?.teamId !== ref.teamId) return restore(id);
+    memory.delete(id);
+    if (!temporary.has(id)) localStorage.removeItem("nexus.live." + id);
+    return null;
   }
 
   Nexus.api = {

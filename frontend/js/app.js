@@ -66,7 +66,9 @@ function adventureMenu() {
         const session = Nexus.api.saved(a.id);
         const action =
           session && !session.completed
-            ? "Continuar · Sala " + session.room
+            ? session.room
+              ? "Continuar · Sala " + session.room
+              : "Continuar"
             : a.rooms.length + " salas";
         return `<li><a href="#equipo/${a.id}" class="choice theme-${a.id}">
         <img class="choice-photo" src="assets/images/${a.id}-480.jpg" alt="" width="480" height="270">

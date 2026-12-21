@@ -39,7 +39,7 @@
 
   function roomView(adventure, s) {
     if (!s) return teamView(adventure, s);
-    if (s.completedAt) return victory(adventure, s);
+    if (s.completed) return victory(adventure, s);
     if (
       clearedRoom?.teamId === s.teamId &&
       clearedRoom.index === s.solvedPuzzles.length - 1
@@ -81,7 +81,7 @@
   }
 
   function victory(adventure, s) {
-    if (!s?.completedAt)
+    if (!s?.completed)
       return s ? roomView(adventure, s) : teamView(adventure, s);
 
     return (
@@ -104,7 +104,7 @@
   }
 
   function elapsed(s) {
-    return Math.max(0, Date.now() / 1000 - s.startedAt);
+    return Math.max(0, s.serverTime - s.startedAt);
   }
 
   Nexus.stopClock = () => clearInterval(clockInterval);
@@ -112,8 +112,10 @@
   function bindGame(adventure, s) {
     const clock = main.querySelector("[data-clock]");
     if (clock) {
+      const receivedAt = performance.now();
       clockInterval = setInterval(() => {
-        clock.textContent = Nexus.time(elapsed(s));
+        const passed = (performance.now() - receivedAt) / 1000;
+        clock.textContent = Nexus.time(elapsed(s) + passed);
       }, 500);
     }
 
@@ -150,6 +152,7 @@
         if (feedback.textContent === "Consultando…") feedback.textContent = "";
         controls.forEach((control) => (control.disabled = false));
         form.removeAttribute("aria-busy");
+        if (form.isConnected && feedback.textContent) input.focus();
       }
     }
 
