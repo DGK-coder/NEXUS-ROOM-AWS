@@ -20,7 +20,6 @@ Abre `frontend/index.html` en un navegador moderno o sirve la carpeta desde la r
 python -m http.server 8000 --directory frontend
 ```
 
-Visita <http://localhost:8000>. La interfaz está en español y no requiere credenciales ni recursos de AWS.
 
 ## Recorrer la demo
 
@@ -42,4 +41,4 @@ Visita <http://localhost:8000>. La interfaz está en español y no requiere cred
 | `frontend/js/api.js`        | Sesiones locales y resultados independientes para cada aventura.  |
 | `frontend/js/timer.js`      | Presentación del tiempo en minutos y segundos.                    |
 
-Los tiempos y penalizaciones de esta fase sirven para probar la interfaz. En fases posteriores, Lambda validará las respuestas y calculará los resultados oficiales, API Gateway expondrá las rutas y DynamoDB conservará las partidas. La interfaz se podrá alojar en S3.
+Los tiempos y penalizaciones de esta fase sirven para probar la interfaz. En fases posteriores, ya que este proyecto se implementará correctamente gracias a AWS, mediante: Lambda validará las respuestas y calculará los resultados oficiales, API Gateway expondrá las rutas y DynamoDB conservará las partidas. La interfaz se podrá alojar en S3.
